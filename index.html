@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#244734">
+<title>Christmas Tracker</title>
+<style>
+body {
+  font-family: Georgia, serif;
+  background: #f7f3e9;
+  color: #244734;
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+}
+header {
+  background: #244734;
+  color: #fffaf0;
+  padding: 24px;
+  border-radius: 16px;
+}
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 16px;
+  box-shadow: 0 2px 8px #00000015;
+}
+h2 { color: #8b293b; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎄 Christmas Tracker</h1>
+  <p>Making a list. Checking it twice.</p>
+</header>
+<div class="card">
+  <h2>Christmas 2026</h2>
+  <p id="countdown"></p>
+</div>
+<div class="card">
+  <h2>Santa's Headquarters</h2>
+  <p>Your Christmas tracker is coming to life!</p>
+</div>
+<script>
+const christmas = new Date(2026, 11, 25);
+const today = new Date();
+today.setHours(0,0,0,0);
+const days = Math.max(0, Math.round(
+  (christmas - today) / 86400000
+));
+document.getElementById("countdown").textContent =
+  days + " days until Christmas!";
+</script>
+</body>
+</html>
